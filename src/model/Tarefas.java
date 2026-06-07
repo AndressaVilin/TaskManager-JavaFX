@@ -44,6 +44,10 @@ public class Tarefas {
 	public int getId() {
 		return id;
 	}
+	
+	public void setId(int id) {
+	    this.id = id;
+	}
 
 	public boolean isConcluido() {
 		return concluido;

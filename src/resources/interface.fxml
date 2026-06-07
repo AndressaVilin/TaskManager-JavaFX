@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<HBox spacing="20.0" prefHeight="450.0" prefWidth="750.0" style="-fx-padding: 20;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TaskManager">
+    
+    <VBox spacing="15.0" prefWidth="300.0" alignment="TOP_CENTER">
+        <Label text="Gerenciador de Tarefas" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+        
+        <VBox spacing="5.0">
+            <Label text="Título da Tarefa:" />
+            <TextField fx:id="txtTitulo" promptText="Digite o título..." />
+        </VBox>
+        
+        <VBox spacing="5.0">
+            <Label text="Descrição:" />
+            <TextField fx:id="txtDescricao" promptText="Digite a descrição..." />
+        </VBox>
+        
+        <VBox spacing="5.0">
+            <Label text="Prioridade:" />
+            <ComboBox fx:id="comboPrioridade" prefWidth="300.0" promptText="Selecione...">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="NENHUMA" />
+                        <String fx:value="BAIXA" />
+                        <String fx:value="MEDIA" />
+                        <String fx:value="ALTA" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </VBox>
+        
+        <Button text="Salvar Tarefa" onAction="#salvarTarefa" prefWidth="300.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;" />
+    </VBox>
+    
+    <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+        <TableView fx:id="tabelaTarefas" prefHeight="350.0">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50.0" />
+                <TableColumn fx:id="colTitulo" text="Título" prefWidth="120.0" />
+                <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="150.0" />
+                <TableColumn fx:id="colPrioridade" text="Prioridade" prefWidth="90.0" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90.0" />
+            </columns>
+        </TableView>
+        
+        <HBox spacing="15.0" alignment="CENTER_RIGHT">
+            <Button text="Marcar como Concluída" onAction="#concluirTarefa" style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+            <Button text="Remover" onAction="#removerTarefa" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+        </HBox>
+    </VBox>
+    
+</HBox>

@@ -2,5 +2,6 @@ package model;
 
 public enum Prioridade {
 	ALTA,
-	MEDIA
+	MEDIA,
+	BAIXA
 }
